@@ -11,6 +11,12 @@ Use this skill together with the repository's ordinary plan-driven planning rule
 Those rules own dependency semantics, dependency recording, plan state, plan-readiness semantics, durable state, and general concurrency-conflict recording.
 This skill owns plan-level concurrency analysis and repository-wide wave arrangement for cell-complete work.
 
+## 呼び出し経路
+
+| 大分類 | 詳細分類 |
+| --- | --- |
+| 計画 | Cell 計画を wave に割り当てる |
+
 ## Complete plan-level concurrency analysis
 
 Read cell membership, recorded direct dependencies, any available coarse cell implementation order, and wave assignments from the existing planning records.

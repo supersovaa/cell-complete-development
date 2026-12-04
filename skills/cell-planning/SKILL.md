@@ -9,6 +9,12 @@ Identify the concrete domain entity that forms the cell. When decomposing it, re
 
 Apply the repository’s ordinary plan-driven planning rules for plan structure, dependencies, readiness, durable state, and recording concurrency conflicts.
 
+## 呼び出し経路
+
+| 大分類 | 詳細分類 |
+| --- | --- |
+| 計画 | 一つの Cell の実装計画を作る |
+
 ## Establish the cell boundary
 
 Use the repository's existing definition of a cell when one exists.

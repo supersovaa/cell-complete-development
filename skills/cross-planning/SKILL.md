@@ -7,6 +7,12 @@ description: Use when coordinating implementation plans across multiple Cells. O
 
 Use `diagonal-progress-planning` to coordinate the partial results from `cell-planning`. When one Cell requires a result from another, use `plan-driven-planning` to distinguish an established result from a pending dependency and record it in the appropriate planning record.
 
+## 呼び出し経路
+
+| 大分類 | 詳細分類 |
+| --- | --- |
+| 計画 | 複数 Cell の依存関係と進行を計画する |
+
 ## Apply Cell boundaries
 
 Keep every Cell plan's authoritative membership in exactly one Cell.
