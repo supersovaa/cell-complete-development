@@ -7,6 +7,12 @@ description: Use when asked to execute a wave of cell implementation plans. Coor
 
 Execute only an already fixed wave. Apply ordinary plan-driven implementation to each cell plan for its execution boundary, result record, completion audit, and replan-required handling. Apply wave and cell rules when scheduling plans, testing incomplete cells, or completing a cell.
 
+## 呼び出し経路
+
+| 大分類 | 詳細分類 |
+| --- | --- |
+| 実装 | 固定済みの Cell wave を実装する |
+
 ## Execute one wave
 
 Treat the selected wave as the execution boundary for this orchestration step.

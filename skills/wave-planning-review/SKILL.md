@@ -7,6 +7,12 @@ description: Use when reviewing the wave arrangement for a set of planned cells.
 
 Review the complete future arrangement for the known set of planned cells. Investigate a suspicious count or serialization pattern when it appears. Required dependencies or concurrency conflicts can justify the arrangement.
 
+## 呼び出し経路
+
+| 大分類 | 詳細分類 |
+| --- | --- |
+| レビュー | Cell wave の配置をレビューする |
+
 ## Check the wave-count warning threshold
 
 Let:
