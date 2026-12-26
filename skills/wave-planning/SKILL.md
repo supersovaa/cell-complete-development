@@ -1,11 +1,11 @@
 ---
 name: wave-planning
-description: Arrange eligible cell plans into waves by dependency and concurrency constraints. Fix a wave only after required test-evidence planning is complete for every cell plan in that wave.
+description: Arrange eligible cell plans into waves by dependency and concurrency constraints. Fix a wave only after required test-evidence planning is complete for every cell plan in that wave. Handle requests to reopen an unstarted wave.
 ---
 
 # Wave Planning
 
-Arrange or fix waves for one or more cell plans. Use cross-planning findings where relevant. A single cell or unrelated eligible plans can go directly to wave planning.
+Arrange, fix, or reopen waves for one or more cell plans. Use cross-planning findings where relevant. A single cell or unrelated eligible plans can go directly to wave planning.
 
 Use this skill together with the repository's ordinary plan-driven planning rules.
 Those rules own dependency semantics, dependency recording, plan state, plan-readiness semantics, durable state, and general concurrency-conflict recording.
@@ -81,6 +81,17 @@ Use a direct dependency instead when one plan requires the established result of
 
 When concrete concurrency conflicts prevent co-placement, keep safe parallelism by skipping conflicting cells or delaying additional cell introduction.
 Do not force every active cell to advance in every wave.
+
+## Reopen a fixed wave before implementation starts
+
+When the user withdraws or revises a pending implementation request, reopen only the latest fixed wave in the affected sequence, and only if it is still pending and no plan in it has started implementation.
+Verify actual progress across all assigned plans. An instruction to start implementation alone does not establish that work began.
+Once implementation starts on any plan, preserve the entire wave's fixed membership and handle changes through the ordinary replanning workflow.
+
+To reopen the wave, change its authoritative status from `fixed` to `future`. Keep its assignments as revisable placements and reassess affected future waves as needed.
+If the repository ties wave fixation to work-number finalization, apply the corresponding reopening rules together so both records stay aligned.
+
+Before fixing the wave again, recheck dependencies, concurrency constraints, and the test-evidence requirements below for its current plans.
 
 ## Require test-evidence planning when fixing a wave
 
