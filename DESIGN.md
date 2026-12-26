@@ -30,7 +30,7 @@ During this pass, determine and record only the intra-cell subset of direct depe
 Do not treat the repository-wide direct-dependency set as complete yet.
 Do not perform repository-wide dependency analysis, compare the cell with other cells, or assign its plans to waves.
 
-A plan produced by this pass is wave-unassigned until global wave planning places it.
+A plan produced by this pass is wave-unassigned until wave planning places it.
 Wave assignment is separate from the ordinary durable plan state; wave-unassigned does not add a new plan state.
 Persist each plan's cell membership and wave assignment in the repository's implementation index so wave planning can consume the cell-local result without rediscovering it.
 Within the cell-complete workflow, a wave-unassigned plan is not selected for implementation.
@@ -47,7 +47,11 @@ The Cell-specific cross-planning entry point preserves one authoritative Cell me
 A Cell may consume another Cell's partial result before the producing Cell completes.
 Cross planning can proceed independently of unrelated Cell-local planning, and its incomplete work does not block wave arrangement of unrelated eligible plans.
 
-### Global wave planning
+### Wave planning
+
+The repository-wide plan graph exposes dependencies and possible interference across implementation streams. Wave ordering applies within a sequence. By default there is one sequence. Streams that can complete independently may each use their own sequence.
+
+For example, stream A can start wave 3 after completing wave 2 while stream B is still executing wave 1, provided their work can safely overlap. If A needs a result that B is still producing, the streams cannot run concurrently. Establishing that result on their common base before both streams start removes that dependency.
 
 When arranging waves, inspect wave-unassigned and already future-assigned cell plans together with the repository-wide plan graph. Use available cross-cell findings where relevant.
 
@@ -57,11 +61,11 @@ If analysis reveals an invalid boundary or dependency structure, leave the affec
 
 Assign supported cell plans to synchronized waves and persist the assignments in the authoritative implementation index.
 Plan multiple future waves when the known dependencies and conflicts are sufficient to do so.
-A cell plan may remain explicitly wave-unassigned when its global placement is not yet justified.
+A cell plan may remain explicitly wave-unassigned when its placement is not yet justified.
 
 Persist one authoritative status per wave indicating whether it is future or fixed.
 Keep wave fixedness separate from per-plan wave assignment.
-Keep waves beyond the next execution target in future status and fix only the earliest not-yet-completed wave selected for execution.
+Within each sequence, keep waves beyond the next execution target in future status and fix only the earliest not-yet-completed wave selected for execution.
 Future wave assignments remain revisable until their wave is fixed for implementation.
 Only plans in a fixed wave are eligible for implementation through the cell-complete workflow.
 
@@ -79,7 +83,7 @@ Use staircase-shaped diagonal progress when dependencies or concrete conflicts r
 - additional cells may enter later waves when at least one of their wave-unassigned plans is eligible for placement;
 - no existing cell must complete before another cell enters;
 - a cell may skip a wave when none of its eligible plans can safely run with selected work;
-- all work in the current wave finishes before the next wave begins.
+- all work in the current wave finishes before the next wave in that sequence begins.
 
 Do not impose a fixed maximum number of active cells.
 When concrete concurrency conflicts prevent co-placement, reduce new cell introduction or let conflicting cells skip a wave.
@@ -164,7 +168,7 @@ These conditions belong in the completion criteria of the cell plan that complet
 
 ## Wave planning review
 
-After a complete future wave arrangement exists, review it for suspicious serialization before treating the arrangement as efficient.
+Review each complete future wave sequence separately for suspicious serialization.
 
 Let `C` be the number of covered cells, `Pmax` the largest number of plans in any one covered cell, and `W` the number of waves in the arrangement.
 When `W > C + Pmax`, investigate whether avoidable serialization comes from cell-local decomposition, cross-cell relationships, or wave-level concurrency and placement.
