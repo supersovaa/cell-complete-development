@@ -9,13 +9,24 @@ Arrange or fix waves for one or more cell plans. Use cross-planning findings whe
 
 Use this skill together with the repository's ordinary plan-driven planning rules.
 Those rules own dependency semantics, dependency recording, plan state, plan-readiness semantics, durable state, and general concurrency-conflict recording.
-This skill owns plan-level concurrency analysis and repository-wide wave arrangement for cell-complete work.
+This skill analyzes concurrency across the repository and arranges cell plans into waves.
 
 ## 呼び出し経路
 
 | 大分類 | 詳細分類 |
 | --- | --- |
 | 計画 | Cell 計画を wave に割り当てる |
+
+## Determine which waves advance together
+
+Use one wave sequence by default. Independent implementation streams may each arrange, fix, and advance their own sequence of waves.
+Run streams concurrently only when each can complete without requiring any result from the other active streams, directly or transitively.
+Check dependencies and concrete concurrency conflicts across the repository before scheduling concurrent work. Shared prerequisites already established on the common base are compatible with independent progress.
+
+If one stream needs another's pending result, resolve the dependency during planning before running them concurrently. For example, establish the prerequisite in an earlier phase or move the dependent work into the producing stream.
+Check concrete conflicts against work that can overlap, even when wave numbers differ.
+
+Apply wave ordering and fixation within each sequence. When streams have separate sequences, identify each wave by its stream and its position in that sequence.
 
 ## Complete plan-level concurrency analysis
 
@@ -33,7 +44,7 @@ If concurrency analysis exposes an unresolved requirement or invalid upstream pl
 
 Assign supported cell plans to synchronized waves and persist each assignment in the same authoritative record used for cell membership.
 Plan multiple future waves when known dependencies and conflicts support those placements.
-Keep an explicit unassigned value for a cell plan whose global placement is not yet justified.
+Keep an explicit unassigned value for a cell plan whose placement is not yet justified.
 
 Record each wave's status as future or fixed using the repository's existing wave convention; when none exists, keep one authoritative status record per wave in the implementation index.
 Do not duplicate wave fixedness as mutable per-plan state.
@@ -48,7 +59,7 @@ Use staircase-shaped diagonal progress when dependencies or concrete conflicts r
 - additional cells may enter later waves when at least one of their wave-unassigned plans is eligible for placement;
 - no existing cell must complete before another cell enters;
 - a cell may skip a wave when none of its eligible plans can safely run in that wave;
-- a wave completes before the next wave begins.
+- a wave completes before the next wave in its sequence begins.
 
 Use ordinary plan state and dependency results as inputs to wave construction rather than redefining plan readiness or dependency semantics here.
 

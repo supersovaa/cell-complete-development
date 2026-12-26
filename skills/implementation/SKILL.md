@@ -16,11 +16,13 @@ Execute only an already fixed wave. Apply ordinary plan-driven implementation to
 ## Execute one wave
 
 Treat the selected wave as the execution boundary for this orchestration step.
+When independent streams have separate wave sequences, apply the following ordering rules within the selected stream. Other independent streams may advance at their own pace.
+If execution reveals a dependency between concurrent streams, pause the affected work and return the dependency to planning.
 Before execution, confirm that wave planning verified completed `test-evidence-planning` for every plan when fixing this wave for implementation.
 If that pre-execution gate is incomplete, return to wave planning instead of beginning implementation.
 
 Execute the wave's cell plans in parallel where their recorded constraints allow it.
-Do not start work from a later wave before every plan attempt in the current wave has finished its current attempt.
+Start a later wave in the same sequence only after every plan attempt in the current wave has finished.
 
 If a cell plan cannot proceed because its boundary becomes invalid, follow the ordinary plan-driven stop and replanning workflow.
 Do not substitute another plan into the already fixed wave.
