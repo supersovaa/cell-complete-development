@@ -69,6 +69,9 @@ Within each sequence, keep waves beyond the next execution target in future stat
 Future wave assignments remain revisable until their wave is fixed for implementation.
 Only plans in a fixed wave are eligible for implementation through the cell-complete workflow.
 
+Fixing a wave reserves its membership for the pending implementation. If the user withdraws or revises the request before any plan starts, the latest pending fixed wave in that sequence can return to `future` status. Its assignments become revisable and the usual checks apply before fixing it again.
+Starting even one plan makes the whole wave's membership permanent so that later replanning preserves the record of which plans were fixed together.
+
 A progression requiring staggered placement may look like:
 
 - wave 1: A1;
