@@ -13,12 +13,15 @@ Review the complete future arrangement for the known set of planned cells. Inves
 | --- | --- |
 | レビュー | Cell wave の配置をレビューする |
 
-## Check independent streams
+## Check concurrent streams
 
-When streams have separate wave sequences, verify that concurrent streams can complete independently and that the schedule accounts for concrete conflicts across streams. Report any dependency between concurrent streams to planning.
-Assess serialization and calculate the warning threshold separately for each sequence.
+For all concurrent implementation streams, including those sharing a wave sequence, verify that each can complete independently and that the schedule accounts for concrete conflicts across streams.
+Report any direct or transitive dependency between concurrent streams to planning.
 
 ## Check the wave-count warning threshold
+
+When implementation streams have separate wave sequences, assess serialization and calculate the warning threshold separately for each implementation stream.
+For a shared sequence, assess the combined arrangement.
 
 Let:
 
